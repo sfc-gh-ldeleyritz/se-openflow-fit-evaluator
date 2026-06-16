@@ -1,0 +1,15 @@
+{
+  "PostToolUse": [
+    {
+      "matcher": "write|edit|multi_edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/style-guard.py",
+          "timeout": 10000,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

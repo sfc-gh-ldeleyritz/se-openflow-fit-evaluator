@@ -1,0 +1,411 @@
+<!--
+  OpenFlow Fit Evaluator — HTML report template
+  Snowflake brand: navy #11567F / blue #29B5E8, Inter font.
+  Single file, inline CSS, no external JS. Replace {{...}} placeholders.
+  Verdict color logic:
+    Tier 1 -> --verdict: var(--green);  --verdict-label: "TIER 1 — STRONG FIT"
+    Tier 2 -> --verdict: var(--amber);  --verdict-label: "TIER 2 — WORKABLE WITH CAVEATS"
+    Tier 3 -> --verdict: var(--red);    --verdict-label: "TIER 3 — NOT RECOMMENDED"
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFlow Fit Assessment — {{CUSTOMER_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-navy: #11567F;
+    --sf-deep: #0E1C2F;
+    --gray-900: #1a202c;
+    --gray-700: #4a5568;
+    --gray-600: #718096;
+    --gray-300: #cbd5e0;
+    --gray-200: #e2e8f0;
+    --gray-100: #f7fafc;
+    --green: #2E8B57;
+    --green-bg: #E8F5EE;
+    --amber: #D97706;
+    --amber-bg: #FEF3C7;
+    --red: #B91C1C;
+    --red-bg: #FEE2E2;
+    --verdict: var(--amber);
+    --verdict-bg: var(--amber-bg);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f5f5;
+    color: var(--gray-900);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1200px;
+    margin: 32px auto;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--sf-navy) 0%, var(--sf-deep) 100%);
+    color: white;
+    padding: 40px 56px 32px;
+    position: relative;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-row img {
+    height: 32px;
+    filter: brightness(0) invert(1);
+  }
+  .logo-row span {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sf-blue);
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--gray-300);
+    text-align: right;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 16px;
+    color: var(--gray-300);
+    margin: 0 0 28px;
+  }
+  .verdict-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .verdict-badge {
+    background: var(--verdict);
+    color: white;
+    padding: 18px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    flex: 1 1 auto;
+    min-width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px 24px;
+    border-radius: 10px;
+    min-width: 140px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-300);
+    margin-top: 6px;
+  }
+  /* Body */
+  .body { padding: 40px 56px 48px; }
+  section { margin-bottom: 36px; }
+  section:last-child { margin-bottom: 0; }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: var(--sf-navy);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--gray-700);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  p { margin: 0 0 12px; color: var(--gray-700); }
+  .exec-summary {
+    background: var(--gray-100);
+    border-left: 4px solid var(--sf-blue);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gray-900);
+  }
+  /* Scorecard */
+  table.scorecard {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.scorecard th {
+    background: var(--sf-navy);
+    color: white;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  table.scorecard td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+    color: var(--gray-700);
+  }
+  table.scorecard tr:last-child td { border-bottom: none; }
+  table.scorecard td.dim {
+    font-weight: 600;
+    color: var(--gray-900);
+    width: 22%;
+  }
+  table.scorecard td.score {
+    text-align: center;
+    width: 8%;
+    font-weight: 700;
+  }
+  table.scorecard td.weight { text-align: center; width: 8%; color: var(--gray-600); }
+  table.scorecard td.weighted { text-align: center; width: 10%; font-weight: 600; color: var(--sf-navy); }
+  .score.t1 { color: var(--green); }
+  .score.t2 { color: var(--amber); }
+  .score.t3 { color: var(--red); }
+  tfoot td {
+    font-weight: 700;
+    background: var(--gray-100);
+    border-top: 2px solid var(--sf-navy) !important;
+  }
+  /* Bullet sections */
+  ul.evidence {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.evidence li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-bottom: 1px dashed var(--gray-200);
+    color: var(--gray-700);
+    font-size: 14px;
+  }
+  ul.evidence li:last-child { border-bottom: none; }
+  ul.evidence li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sf-blue);
+  }
+  ul.evidence.fit li::before { background: var(--green); }
+  ul.evidence.risk li::before { background: var(--amber); }
+  ul.evidence.steps li::before { background: var(--sf-navy); }
+  ul.evidence li strong { color: var(--gray-900); font-weight: 600; }
+  /* Two-column for fit/risk */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .col-card {
+    background: var(--gray-100);
+    padding: 20px 24px;
+    border-radius: 8px;
+    border-top: 3px solid var(--sf-blue);
+  }
+  .col-card.fit { border-top-color: var(--green); }
+  .col-card.risk { border-top-color: var(--amber); }
+  /* Sources */
+  .sources {
+    font-size: 12px;
+    color: var(--gray-600);
+    background: var(--gray-100);
+    padding: 18px 24px;
+    border-radius: 8px;
+  }
+  .sources ul { margin: 8px 0 0; padding-left: 20px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: var(--sf-navy); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  /* Footer */
+  .footer {
+    background: var(--gray-100);
+    padding: 20px 56px;
+    font-size: 11px;
+    color: var(--gray-600);
+    text-align: center;
+    border-top: 1px solid var(--gray-200);
+  }
+  /* Print */
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; }
+  }
+  @media (max-width: 800px) {
+    .two-col { grid-template-columns: 1fr; }
+    .header, .body { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- HEADER -->
+  <header class="header" style="--verdict: {{VERDICT_COLOR}};">
+    <div class="header-top">
+      <div class="logo-row">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Snowflake_Logo.svg" alt="Snowflake">
+        <span>OpenFlow Fit Assessment</span>
+      </div>
+      <div class="meta">
+        Generated {{DATE}}<br>
+        SE: Louise De Leyritz · EMEA Commercial
+      </div>
+    </div>
+    <h1>{{CUSTOMER_NAME}}</h1>
+    <p class="subtitle">{{CUSTOMER_TAGLINE}}</p>
+    <div class="verdict-row">
+      <div class="verdict-badge">{{VERDICT_LABEL}}</div>
+      <div class="stat">
+        <div class="stat-value">{{SCORE}}/36</div>
+        <div class="stat-label">Weighted score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">{{CONFIDENCE}}%</div>
+        <div class="stat-label">Confidence</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- 1. EXEC SUMMARY -->
+    <section>
+      <h2>Executive Summary</h2>
+      <div class="exec-summary">
+        {{EXEC_SUMMARY}}
+      </div>
+    </section>
+
+    <!-- 2. SCORECARD -->
+    <section>
+      <h2>Scorecard — 10 dimensions</h2>
+      <table class="scorecard">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th style="text-align:center;">Tier</th>
+            <th style="text-align:center;">Weight</th>
+            <th style="text-align:center;">Weighted</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SCORECARD_ROWS}}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td></td>
+            <td></td>
+            <td style="text-align:center;">{{SCORE}}/36</td>
+            <td>{{TIER_LABEL}}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- 3. WHY FIT / NOT FIT -->
+    <section>
+      <h2>Why OpenFlow {{FIT_VERB}} a Fit</h2>
+      <div class="two-col">
+        <div class="col-card fit">
+          <h3>Reasons for OpenFlow</h3>
+          <ul class="evidence fit">
+            {{FIT_BULLETS}}
+          </ul>
+        </div>
+        <div class="col-card risk">
+          <h3>Reasons against / risks</h3>
+          <ul class="evidence risk">
+            {{RISK_BULLETS}}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WATCH-OUTS -->
+    <section>
+      <h2>Watch-outs to evaluate before committing</h2>
+      <ul class="evidence risk">
+        {{WATCHOUTS}}
+      </ul>
+    </section>
+
+    <!-- 5. NEXT STEPS -->
+    <section>
+      <h2>Recommended next steps</h2>
+      <ul class="evidence steps">
+        {{NEXT_STEPS}}
+      </ul>
+    </section>
+
+    <!-- 6. SOURCES -->
+    <section>
+      <h2>Sources</h2>
+      <div class="sources">
+        Grounded in the <strong>bundled OpenFlow research dossier</strong> (sections cited inline) plus customer-specific evidence:
+        <ul>
+          {{SOURCES}}
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Snowflake Confidential · Generated {{DATE}} via <code>openflow-fit-evaluator</code> skill · For internal SE use only
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# macOS / editor noise
+.DS_Store
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated outputs (skills write drafts here)
+/tmp/
+
+# Node (if any skill ships JS tooling)
+node_modules/
+
+# Backups / scratch
+*_BACKUP*
+*_IMPROVED*
+*.bak

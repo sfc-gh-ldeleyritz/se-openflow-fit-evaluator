@@ -1,0 +1,8 @@
+{
+  "name": "se-openflow-fit-evaluator",
+  "version": "1.0.0",
+  "description": "Evaluate a customer's fit for Snowflake OpenFlow versus alternatives and produce a branded scorecard with a tiered recommendation.",
+  "author": { "name": "Louise De Leyritz", "url": "https://github.com/sfc-gh-ldeleyritz" },
+  "skills": "skills",
+  "hooks": "hooks/hooks.json"
+}

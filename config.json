@@ -1,0 +1,18 @@
+{
+  "_comment": "Per-user voice + paths for the se-comms plugin. Teammates: edit this file with your own identity before use. Skills read these values at runtime; nothing else is hardcoded.",
+  "author": {
+    "name": "Louise De Leyritz",
+    "signature": "Best, Louise",
+    "sfdc_author": "LOUISE DE LEYRITZ"
+  },
+  "voice": {
+    "profile": "Warm, direct, peer-to-peer technical. Concise. Decisive (takes a clear recommendation). No corporate filler.",
+    "banned_words": ["delve", "leverage", "robust", "seamless", "elevate", "unlock", "supercharge"],
+    "no_emojis": true,
+    "html_text_color": "#000000"
+  },
+  "paths": {
+    "customers_root": "~/Documents/1_Work/Customers-2026",
+    "output_dir": "/tmp"
+  }
+}
